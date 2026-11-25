@@ -14,13 +14,17 @@ The AI features run on your device using the Gemma 3 1B model. Your memos are pr
 
 The model is about 557 MB and is delivered through Google Play. By default it downloads over Wi-Fi. It downloads over mobile data only if you allow it.
 
-3. AI results can be wrong
+3. Voice input
+
+The memo editor has a microphone button for dictation. Voice input is separate from the AI features and does not require this agreement. The app asks for microphone permission the first time you use it. Your speech is recognized on your phone by Android's on-device speech recognizer. ThoughtWeave does not store audio or send it anywhere. Only the recognized text is inserted into your memo, and nothing is saved until you press Save.
+
+4. AI results can be wrong
 
 AI results may be inaccurate, incomplete or out of date, and the model can make mistakes with dates and with Korean text. Check every result before relying on it. Nothing is saved until you press Save.
 
 Do not rely on AI results for medical, legal, financial or other professional advice, or for decisions where a mistake could cause harm.
 
-4. Use restrictions
+5. Use restrictions
 
 Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
 
@@ -36,22 +40,22 @@ You must follow the Gemma Terms of Use and the Gemma Prohibited Use Policy, both
 
 You are responsible for how you use AI results, including any content you create from them.
 
-5. No warranty
+6. No warranty
 
 To the extent permitted by law, the AI features are provided "as is", without warranties of any kind. To the extent permitted by law, ThoughtWeave's provider is not liable for loss or damage arising from AI results. Rights you have under laws that cannot be waived are not affected.
 
-6. Withdrawing your consent
+7. Withdrawing your consent
 
 You can withdraw your consent at any time under Licenses and notices. The AI features then stop working until you accept again. Your memos and schedules are not affected.
 
-7. Changes to this agreement
+8. Changes to this agreement
 
 If this agreement changes, the app will ask you to accept the new version before you use the AI features again.
 
-8. Provider and contact
+9. Provider and contact
 
-Provider: [to be completed during legal review]
+Provider: wit117
 
-Contact: [to be completed during legal review]
+Contact: axiswit117@gmail.com
 
-Governing law: [to be completed during legal review]
+Governing law: the laws of the Republic of Korea
