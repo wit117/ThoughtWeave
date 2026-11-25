@@ -28,7 +28,7 @@ class AiModelRepositoryImpl internal constructor(
     private val delivery: ModelDelivery,
     private val installer: ModelInstaller,
     scope: CoroutineScope,
-    isDeviceSupported: Boolean,
+    private val isDeviceSupported: Boolean,
 ) : AiModelRepository, ModelFileProvider {
 
     @Inject
@@ -87,11 +87,15 @@ class AiModelRepositoryImpl internal constructor(
         engineFailure.value = if (intact) AiModelStatus.DeviceUnsupported else AiModelStatus.Corrupted
     }
 
-    override fun refresh() = delivery.refresh()
+    /** Below the AI requirements the model is removed, never fetched (Play downloads fast-follow packs anyway). */
+    override fun refresh() = if (isDeviceSupported) delivery.refresh() else delivery.removeFromUnsupportedDevice()
 
-    override fun retry() = delivery.retry()
+    override fun retry() {
+        if (isDeviceSupported) delivery.retry()
+    }
 
     override fun redownload() {
+        if (!isDeviceSupported) return
         engineFailure.value = null
         installer.clearMarker()
         delivery.discard()

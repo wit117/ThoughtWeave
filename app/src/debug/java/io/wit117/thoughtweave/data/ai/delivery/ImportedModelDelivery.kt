@@ -53,6 +53,9 @@ class ImportedModelDelivery @Inject constructor(
         refresh()
     }
 
+    /** Play never puts an imported model on the device, so a developer's import is left alone. */
+    override fun removeFromUnsupportedDevice() = Unit
+
     override fun showConfirmation(launcher: ActivityResultLauncher<IntentSenderRequest>) = false
 
     fun import(uri: Uri) {

@@ -24,5 +24,11 @@ interface ModelDelivery {
     /** Removes the delivered model and obtains it again where the strategy can. */
     fun discard()
 
+    /**
+     * On a device below the AI requirements: removes the model, or stops its download, and never obtains it.
+     * Play downloads fast-follow packs on every device, so this frees the space on phones that cannot use them.
+     */
+    fun removeFromUnsupportedDevice()
+
     fun showConfirmation(launcher: ActivityResultLauncher<IntentSenderRequest>): Boolean
 }

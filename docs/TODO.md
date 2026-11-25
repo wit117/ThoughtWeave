@@ -15,10 +15,8 @@ Open tasks. Remove an item (or move it to CLAUDE.md as a decision) once it is do
 ## Play Console testing (after the legal items)
 - [ ] **Internal testing track.** Local testing turns fast-follow into on-demand, so test on Play: download after
       install without opening the app, opening during the download, mobile data (`WAITING_FOR_WIFI`, confirmation
-      dialog), and an app update over an older version.
-- [ ] **Phones below the RAM minimum.** Play downloads fast-follow packs on every device, so phones under
-      `MIN_TOTAL_RAM_BYTES` still get the 584 MB model they cannot use. Decide between Play device targeting (AGP 8.10+,
-      `android.experimental.enableDeviceTargetingConfigApi`; verify before use) and removing the pack in the app.
+      dialog), and an app update over an older version. On a phone below the RAM minimum (if one is available),
+      check that the pack Play downloads is removed at the next launch.
 
 ## Exhibition panel (`docs/05_캡스톤디자인_전시회_판넬_ThoughtWeave.pptx`)
 Built from `docs/05_캡스톤디자인_전시회_판넬.pptx` (2026-11-18). Screens are Korean emulator captures of sample

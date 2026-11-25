@@ -230,7 +230,10 @@ Repository: https://github.com/Edge903/ThoughtWeave (`origin`, branch `main`).
   after an engine init failure.
 - Device requirement (user decision, 2026-11-25: phones sold with 6 GB of RAM or more): 64-bit, not a low-RAM device,
   and `ActivityManager.MemoryInfo.totalMem` ≥ 5 GiB (`MIN_TOTAL_RAM_BYTES`). Android reports about 90% of the installed
-  RAM, so a 6 GB phone reports about 5.4 GiB. Below it the AI shows as unsupported and the model is not downloaded.
+  RAM, so a 6 GB phone reports about 5.4 GiB. Below it the AI shows as unsupported and the app never fetches the
+  model. Play still downloads fast-follow packs on every device, so on launch the app removes the pack, or cancels
+  its download (`removeFromUnsupportedDevice`, user decision 2026-11-25; `removePack` and `cancel` verified with
+  `javap` on `ai-delivery` 0.2.0-beta01). The debug import is left alone.
   The emulator AVD has 2 GB, so instrumented tests set the debug-only `DeviceCompatibilityTestOverride` (in
   `ModelStateRule`); manual AI checks on the emulator need its RAM raised to 6 GB.
 - Only `GemmaInferenceEngine` imports LiteRT-LM. Only the delivery layer imports Play APIs.

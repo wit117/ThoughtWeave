@@ -61,6 +61,19 @@ fun mapPackError(errorCode: Int, requiredBytes: Long, freeBytes: Long): AiModelS
     else -> AiModelStatus.Failed
 }
 
+enum class UnsupportedDeviceCleanup { REMOVE, CANCEL, NONE }
+
+/** What to do with the pack on a device below the AI requirements, given its Play status. */
+fun unsupportedDeviceCleanup(status: Int, hasLocation: Boolean): UnsupportedDeviceCleanup = when {
+    hasLocation || status == AiPackStatus.COMPLETED -> UnsupportedDeviceCleanup.REMOVE
+    status == AiPackStatus.PENDING ||
+        status == AiPackStatus.WAITING_FOR_WIFI ||
+        status == AiPackStatus.REQUIRES_USER_CONFIRMATION ||
+        status == AiPackStatus.DOWNLOADING ||
+        status == AiPackStatus.TRANSFERRING -> UnsupportedDeviceCleanup.CANCEL
+    else -> UnsupportedDeviceCleanup.NONE
+}
+
 /** Only this class talks to Play. */
 @Singleton
 class PlayFastFollowDelivery @Inject constructor(
@@ -107,6 +120,25 @@ class PlayFastFollowDelivery @Inject constructor(
     override fun discard() = launchCatching {
         manager.removePack(PACK_NAME).await()
         fetch()
+    }
+
+    override fun removeFromUnsupportedDevice() {
+        scope.launch {
+            try {
+                val status = manager.getPackStates(listOf(PACK_NAME)).await().packStates()[PACK_NAME]?.status()
+                    ?: AiPackStatus.UNKNOWN
+                val hasLocation = manager.getPackLocation(PACK_NAME) != null
+                when (unsupportedDeviceCleanup(status, hasLocation)) {
+                    UnsupportedDeviceCleanup.REMOVE -> manager.removePack(PACK_NAME).await()
+                    UnsupportedDeviceCleanup.CANCEL -> manager.cancel(listOf(PACK_NAME))
+                    UnsupportedDeviceCleanup.NONE -> Unit
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // The AI already shows as unsupported; the next launch tries again.
+            }
+        }
     }
 
     override fun showConfirmation(launcher: ActivityResultLauncher<IntentSenderRequest>): Boolean =
