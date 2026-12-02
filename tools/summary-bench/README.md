@@ -11,7 +11,7 @@ rejected 2026-11-17 (CLAUDE.md, Inference): on the Korean sets it answered in En
 - `test_score.py`: scorer tests, standard library only.
 - `run_200m.py`: configuration B (Summarization 200M alone, both modes) via `mediapipe`.
 - `keyfacts_report.py`: how many of a result's lost facts the app's key-fact check (`readKeyFacts`,
-  `keyFactDiff`) would flag, and which warnings match no lost fact. Run
+  `compareKeyFacts`) would flag, and which warnings match no lost fact. Run
   `gradlew :app:testDebugUnitTest --tests "*KeyFactBenchExport"` first; it writes the app's readings to
   `app/build/summary-bench/keyfacts.tsv`.
 

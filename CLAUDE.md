@@ -3,7 +3,7 @@
 Android memo + schedule app with on-device AI (Gemma 3 1B via LiteRT-LM) for memo summarization
 and schedule extraction. Full architecture: https://claude.ai/artifact/ERQc39x57sBJ32nqSuTDxG
 (revision 12, 2026-11-25). This file is the in-repo source of truth for conventions and decisions.
-Repository: https://github.com/Edge903/ThoughtWeave (`origin`, branch `main`).
+Repository: https://github.com/wit117/ThoughtWeave (`origin`, branch `main`; the account was renamed from Edge903).
 
 ## Working rules
 - Work phase by phase. Each phase ends with: `assembleDebug`, `assembleRelease`, `lintDebug`,
@@ -140,7 +140,7 @@ Repository: https://github.com/Edge903/ThoughtWeave (`origin`, branch `main`).
   items, including a whole correcting memo (en-6, the rent rise). Not scored: wrong attributions ("카드값 147만
   3천원" became "예산"). Compare changes with `score.py --compare`; judge them by sets better or worse, since runs are
   deterministic.
-- Key facts (`readKeyFacts`, `keyFactDiff` in `data/ai/parse/KeyFactReader.kt`, 2026-11-18): dates, times, amounts,
+- Key facts (`readKeyFacts` in `data/ai/parse/KeyFactReader.kt`, compared by `compareKeyFacts` in `domain/usecase/CheckSummaryFactsUseCase.kt`, 2026-11-18): dates, times, amounts,
   counts and long numbers read by code and compared by value ("15만원" = "150,000원", "6 pm" = "18:00" = "저녁 6시",
   "three nights" = "3 nights"). Times compare on the 12-hour dial because memos omit 오전/오후. Each input language
   needs `quantityRules` (`LanguageContractTest`, `QUANTITY_SAMPLES`). On the 24-set baseline it flags 14 of the 21
